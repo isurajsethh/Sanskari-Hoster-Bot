@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sanskari-hoster
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "8283878643"
+      - key: STORAGE_CHANNEL_ID
+        value: ""
